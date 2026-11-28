@@ -1,6 +1,6 @@
 cask "megaglass" do
-  version "0.2.6"
-  sha256 "a2a2cc07931044fdcfab13661496924d296f8436af89046aac4fd26bae7539ae"
+  version "0.2.7"
+  sha256 "6766a7a12810e694c1b3477db90fd998db66fe24630e2411befa4743a966ff99"
 
   url "https://github.com/Turtlecute33/MegaGlass-macOS/releases/download/v#{version}/MegaGlass-macos-#{version}.dmg"
   name "MegaGlass"
