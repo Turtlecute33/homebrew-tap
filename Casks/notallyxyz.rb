@@ -1,6 +1,6 @@
 cask "notallyxyz" do
-  version "1.1.7"
-  sha256 "551b7135b0a2d1c6aad3c986aa6adbd93d180634196ceabb96cf2122a4ec1111"
+  version "1.2.0"
+  sha256 "b69c7d41d896e651fb28f7f21c14f741bef81f0270425cd387ab65fb5587a578"
 
   url "https://github.com/Turtlecute33/NotallyXYZ/releases/download/v#{version}/NotallyXYZ-macos-#{version}.dmg"
   name "NotallyXYZ"
