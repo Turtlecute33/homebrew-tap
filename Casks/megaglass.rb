@@ -2,14 +2,16 @@ cask "megaglass" do
   version "0.2.11"
   sha256 "1504f7999ae2a8f62c4c5895ba1f424ba947a7203eaec7442c406c431ce24dbf"
 
-  url "https://github.com/Turtlecute33/MegaGlass-macOS/releases/download/v#{version}/MegaGlass-macos-#{version}.dmg"
+  url "https://github.com/Turtlecute33/MegaGlass/releases/download/macos-v#{version}/MegaGlass-macos-#{version}.dmg"
   name "MegaGlass"
   desc "MEGA cloud client with a Liquid Glass interface"
-  homepage "https://github.com/Turtlecute33/MegaGlass-macOS"
+  homepage "https://github.com/Turtlecute33/MegaGlass"
 
+  # The repo also has Android and Windows releases: only the macos-v tags count.
   livecheck do
     url :url
-    strategy :github_latest
+    regex(/^macos-v?(\d+(?:\.\d+)+)$/i)
+    strategy :github_releases
   end
 
   depends_on arch: :arm64
