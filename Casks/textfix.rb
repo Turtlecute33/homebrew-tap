@@ -1,6 +1,6 @@
 cask "textfix" do
-  version "1.7.0"
-  sha256 "b4ccb0e563e353ea136bfe17b6dab2605e43b11ba2af6188d09f6410aa621f3d"
+  version "1.8.0"
+  sha256 "a9be3cf49bb18d55ef8516c093fcf1aa83562b45cdb9d0f492dc8edb8fb0efb7"
 
   url "https://github.com/Turtlecute33/TextFix/releases/download/v#{version}/TextFix-macos-universal.zip"
   name "TextFix"
@@ -18,12 +18,16 @@ cask "textfix" do
 
   uninstall quit: "com.turtlecute33.textfix"
 
-  # The script deletes the API keys (one item per provider) from the login Keychain.
+  # The script deletes the API keys (one item per provider) from the login Keychain. Exit status 44
+  # means that no item is left. Any other error means that the Keychain refused: tell the user.
   zap script: {
         executable:   "/bin/sh",
         args:         [
           "-c",
-          "while /usr/bin/security delete-generic-password -s com.turtlecute33.textfix >/dev/null 2>&1; do :; done",
+          "s=0; while [ $s -eq 0 ]; do " \
+          "/usr/bin/security delete-generic-password -s com.turtlecute33.textfix >/dev/null 2>&1; s=$?; done; " \
+          "[ $s -eq 44 ] || echo 'TextFix: the login Keychain did not delete the API keys. " \
+          "Delete the items com.turtlecute33.textfix in Keychain Access.' >&2",
         ],
         must_succeed: false,
       },
