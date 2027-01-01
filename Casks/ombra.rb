@@ -1,7 +1,7 @@
 # The cask of the tap (DESIGN §13.6). The release script writes the version and the hash of the published file.
 cask "ombra" do
-  version "0.1.2"
-  sha256 "98b0cf07209215a44fe8c58e81ab80c274d93c87b8aea16b6fb8f7d4a943bf75"
+  version "0.1.3"
+  sha256 "af9f353c071d2c79160d8c9380321dd32f78de397b6d439222ff885a7f174389"
 
   url "https://github.com/Turtlecute33/Ombra-Mac/releases/download/v#{version}/Ombra-#{version}.pkg"
   name "Ombra"
